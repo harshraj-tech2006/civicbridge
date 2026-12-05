@@ -1,0 +1,104 @@
+/* ==========================================================================
+   CivicBridge - Animations, Scroll Reveals & Reduced Motion Support
+   ========================================================================== */
+
+/* Keyframes */
+@keyframes cbFloatSlow {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@keyframes cbOrbDrift {
+    0%, 100% {
+        transform: translate(0px, 0px) scale(1);
+    }
+    50% {
+        transform: translate(22px, -16px) scale(1.06);
+    }
+}
+
+@keyframes cbPulseBeacon {
+    0% {
+        box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.45);
+    }
+    70% {
+        box-shadow: 0 0 0 9px rgba(20, 184, 166, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(20, 184, 166, 0);
+    }
+}
+
+@keyframes cbDashFlow {
+    to {
+        stroke-dashoffset: -36;
+    }
+}
+
+/* Applied Subtle Motion */
+.cb-orb-blue {
+    animation: cbOrbDrift 14s ease-in-out infinite;
+}
+
+.cb-orb-teal {
+    animation: cbOrbDrift 17s ease-in-out infinite reverse;
+}
+
+.cb-float-slow {
+    animation: cbFloatSlow 5.5s ease-in-out infinite;
+}
+
+.cb-float-delayed {
+    animation: cbFloatSlow 6.4s ease-in-out 1.2s infinite;
+}
+
+.cb-pulse-dot {
+    animation: cbPulseBeacon 2.2s infinite;
+}
+
+.cb-svg-flow-line {
+    stroke-dasharray: 6 6;
+    animation: cbDashFlow 2.6s linear infinite;
+}
+
+/* IntersectionObserver Scroll Reveal */
+.cb-reveal {
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 620ms cubic-bezier(0.22, 1, 0.36, 1), transform 620ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity, transform;
+}
+
+.cb-reveal.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.cb-delay-1 { transition-delay: 80ms; }
+.cb-delay-2 { transition-delay: 160ms; }
+.cb-delay-3 { transition-delay: 240ms; }
+.cb-delay-4 { transition-delay: 320ms; }
+
+/* Respect prefers-reduced-motion accessibility preference */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .cb-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+}

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="CivicBridge Logo">
+  <defs>
+    <linearGradient id="cbLogoBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0B1220"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+    <linearGradient id="cbArchGlow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#93C5FD"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#5EEAD4"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#cbLogoBg)"/>
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <!-- Bridge Arch -->
+  <path d="M12 43 C19 23, 45 23, 52 43" fill="none" stroke="url(#cbArchGlow)" stroke-width="4" stroke-linecap="round"/>
+  <path d="M10 43 H54" fill="none" stroke="#5EEAD4" stroke-width="3" stroke-linecap="round"/>
+  <!-- Support Cables & Community Nodes -->
+  <line x1="22" y1="31" x2="22" y2="43" stroke="rgba(255,255,255,0.85)" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="32" y1="28" x2="32" y2="43" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="42" y1="31" x2="42" y2="43" stroke="rgba(255,255,255,0.85)" stroke-width="2.2" stroke-linecap="round"/>
+  <circle cx="19" cy="22" r="3" fill="#93C5FD"/>
+  <circle cx="32" cy="17" r="3.8" fill="#FFFFFF"/>
+  <circle cx="45" cy="22" r="3" fill="#5EEAD4"/>
+</svg>
